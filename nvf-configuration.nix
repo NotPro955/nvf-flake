@@ -4,16 +4,20 @@
 	vim = {
 		theme = {
 			enable = true;
-			name = "gruvbox";
-			style = "dark";
+			name = "tokyonight";
+			style = "night";
 		};
 
 		statusline.lualine.enable = true;
 		telescope.enable = true;
 		autocomplete.nvim-cmp.enable = true;
 
+		lsp = {
+			enable = true;
+			formatOnSave = true;
+		};
+		
 		languages = {
-		#	enableLSP = true;
 			enableTreesitter = true;
 
 			nix = {
@@ -22,7 +26,15 @@
 			};
 			go = {
 				enable = true;
-				lsp.enable = true;
+				lsp = {
+					enable = true;
+					servers = [ "gopls" ];
+				};
+				dap = {
+					enable = true;
+					debugger = "delve";
+				};
+				extensions.gopher-nvim.enable = true;
 			};
 			rust = {
 				enable = true;
